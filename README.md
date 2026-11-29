@@ -10,6 +10,7 @@
 # 🔀 오픈소스 PR 기록
 
 <!-- pr-log:start -->
+- 2026-11-29 · 🟡 Open · [jamesondh/chimera-vocal-synth#194](https://github.com/jamesondh/chimera-vocal-synth/pull/194) — 노래 중 Vibrato 깊이를 바꿔도 다음 음부터 적용되던 문제 수정. 예약된 비브라토 값을 갱신해 소리 나는 음에 바로 반영하고 테스트 추가 (#168)
 - 2026-11-23 · 🟡 Open · [storytold/craft-libs#3172](https://github.com/storytold/craft-libs/pull/3172) — 페이지 크기 타일링 패턴 셀 중 채우기가 닿는 부분만 렌더링해 링크 밑줄이 많은 PDF의 첫 페이지 렌더링을 13.5초에서 0.8초로 단축
 - 2026-11-23 · 🟡 Open · [storytold/pdfcraft#8133](https://github.com/storytold/pdfcraft/pull/8133) — 한글이 포함된 텍스트 편집 시 Type 3 대체 폰트가 한국어 폰트를 우선 선택하도록 수정해 한글 입력 오류 해결
 - 2026-11-21 · 🟡 Open · [storytold/pdfcraft#8028](https://github.com/storytold/pdfcraft/pull/8028) — 붙여넣은 텍스트의 제로폭 문자(U+200B·U+2060·U+FEFF)를 그리기 전에 제거해 텍스트 추가가 거부되던 문제 수정하고 테스트 추가 (#7971)
