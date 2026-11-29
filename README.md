@@ -12,7 +12,7 @@
 <!-- pr-log:start -->
 ### 🟣 Merged (3)
 
-| 날짜 | 상태 | PR | 수정 내용 | 그 방법을 쓴 이유 |
+| 날짜 | 상태 | PR | 수정 내용 | 수정 방안 |
 |---|---|---|---|---|
 | 2026-11-21 | 🟣 Merged | [tangency-labs/fieldcraft#1028](https://github.com/tangency-labs/fieldcraft/pull/1028) | 설정 파일의 units 값을 이 버전이 읽지 못해도(새 버전이 저장한 프리셋·단위) 나머지 환경설정은 유지하고 units만 기본값으로 읽도록 수정 (#954) | 이미 있던 known_or_default를 재사용. 개별 override 대신 units 전체를 기본값으로 돌려 DisplaySystem 역직렬화 코드는 유지 |
 | 2026-11-20 | 🟣 Merged | [lidge-jun/opencodex#8973](https://github.com/lidge-jun/opencodex/pull/8973) | restore.ts 끝에 함수 없이 남아 있던 고아 docstring 한 줄을 삭제하는 주석 정리 (동작 변경 없음) | 해당 동작은 retained-sync.ts의 함수에 있고 주석 아래에는 함수가 없어, 동작 변경 없이 주석만 삭제 |
@@ -21,7 +21,7 @@
 <details>
 <summary>진행 중 · 닫힘 PR (8) — 눌러서 펼치기</summary>
 
-| 날짜 | 상태 | PR | 수정 내용 | 그 방법을 쓴 이유 |
+| 날짜 | 상태 | PR | 수정 내용 | 수정 방안 |
 |---|---|---|---|---|
 | 2026-11-29 | 🟡 Open | [jamesondh/chimera-vocal-synth#194](https://github.com/jamesondh/chimera-vocal-synth/pull/194) | 노래 중 Vibrato 깊이를 바꿔도 다음 음부터 적용되던 문제 수정. 예약된 비브라토 값을 갱신해 소리 나는 음에 바로 반영하고 테스트 추가 (#168) | 누르고 있는 음을 해제 후 다시 예약하면 다이얼을 돌릴 때마다 0.22초 비브라토 도입부가 재시작돼, 예약된 목표값만 교체 |
 | 2026-11-23 | 🟡 Open | [storytold/craft-libs#3172](https://github.com/storytold/craft-libs/pull/3172) | 페이지 크기 타일링 패턴 셀 중 채우기가 닿는 부분만 렌더링해 링크 밑줄이 많은 PDF의 첫 페이지 렌더링을 13.5초에서 0.8초로 단축 | 얇은 밑줄 채우기에도 페이지 크기 셀 전체(약 64만 px)를 그리는 것이 원인이라 닿는 영역만 그리고, 셀을 넘거나 작은 경우는 기존 경로 유지 |
