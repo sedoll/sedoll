@@ -1,6 +1,6 @@
 name: Refresh PR states
 
-# Updates the Open / Merged / Closed label of each PR logged in README.md. No LLM involved.
+# Updates each PR state in the README.md tables and moves merged ones to the top table. No LLM involved.
 on:
   schedule:
     - cron: "0 15 * * *" # every day at 00:00 KST
@@ -14,28 +14,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Refresh labels
+      - name: Refresh states and rebuild the tables
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -euo pipefail
-          label() {
-            case "$1:$2" in
-              MERGED:*) echo "🟣 Merged" ;;
-              CLOSED:*) echo "🔴 Closed" ;;
-              OPEN:true) echo "⚪ Draft" ;;
-              OPEN:*) echo "🟡 Open" ;;
-              *) return 1 ;;
-            esac
-          }
-          grep -oE '^- [0-9-]+ · [^ ]+ [A-Za-z]+ · \[[^]]*\]\(https://github.com/[^)]+/pull/[0-9]+\)' README.md |
-            grep -oE 'https://github.com/[^)]+/pull/[0-9]+' |
-            while IFS= read -r url; do
-              # A PR that can't be read right now keeps its old label.
-              read -r state draft < <(gh pr view "$url" --json state,isDraft --jq '"\(.state) \(.isDraft)"') || continue
-              new=$(label "$state" "$draft") || continue
-              sed -i -E "s#^(- [0-9-]+ · )(🟡 Open|⚪ Draft|🟣 Merged|🔴 Closed)( · \[[^]]*\]\($url\))#\1$new\3#" README.md
-            done
+          python3 - <<'PY'
+          import json, re, subprocess
+          s = open('README.md', encoding='utf-8', newline='').read()
+          nl = '\r\n' if '\r\n' in s else '\n'
+          start, end = '<!-- pr-log:start -->', '<!-- pr-log:end -->'
+          a, b = s.index(start) + len(start), s.index(end)
+          HEAD = ['| 날짜 | 상태 | PR | 수정 내용 | 그 방법을 쓴 이유 |', '|---|---|---|---|---|']
+          rows = []
+          for line in s[a:b].splitlines():
+              if re.match(r'\| \d{4}-\d{2}-\d{2} \|', line):
+                  rows.append(line)
+              elif line and line not in HEAD and not re.match(r'(### |<details>|<summary>|</details>)', line):
+                  raise SystemExit('unknown line in the PR log, nothing changed: ' + line)
+
+          def refresh(row):
+              url = re.search(r'\((https://github\.com/[^)]+/pull/\d+)\)', row)[1]
+              r = subprocess.run(['gh', 'pr', 'view', url, '--json', 'state,isDraft'], capture_output=True, encoding='utf-8')
+              if r.returncode:
+                  return row  # a PR that can't be read right now keeps its old label
+              j = json.loads(r.stdout)
+              label = {'MERGED': '🟣 Merged', 'CLOSED': '🔴 Closed'}.get(j['state'], '⚪ Draft' if j['isDraft'] else '🟡 Open')
+              cells = row.split(' | ', 2)
+              return ' | '.join([cells[0], label, cells[2]])
+
+          rows = sorted(map(refresh, rows), key=lambda r: r[2:12], reverse=True)
+          merged = [r for r in rows if '| 🟣 Merged |' in r]
+          other = [r for r in rows if r not in merged]
+          block = ['', f'### 🟣 Merged ({len(merged)})', '', *HEAD, *merged, '', '<details>',
+                   f'<summary>진행 중 · 닫힘 PR ({len(other)}) — 눌러서 펼치기</summary>', '', *HEAD, *other, '', '</details>', '']
+          open('README.md', 'w', encoding='utf-8', newline='').write(s[:a] + nl.join(block) + s[b:])
+          PY
       - name: Commit changes
         run: |
           git diff --quiet && exit 0
