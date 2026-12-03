@@ -19,10 +19,11 @@
 | 2026-11-20 | 🟣 Merged | [storytold/cadcraft#3300](https://github.com/storytold/cadcraft/pull/3300) | Windows에서 TEMP 경로가 길면 단일 인스턴스 소켓 테스트가 패닉하던 문제 수정. 테스트 소켓 경로를 짧게 줄이고, 소켓을 열 수 없으면 테스트를 건너뛰도록 했다. | 긴 TEMP에서 소켓 경로 107바이트 한도를 넘는 것이 원인이라 테스트 경로만 단축하고, 바인드 불가 환경은 패닉 대신 건너뜀 |
 
 <details>
-<summary>진행 중 · 닫힘 PR (8) — 눌러서 펼치기</summary>
+<summary>진행 중 · 닫힘 PR (9) — 눌러서 펼치기</summary>
 
 | 날짜 | 상태 | PR | 수정 내용 | 수정 방안 |
 |---|---|---|---|---|
+| 2026-12-03 | 🟡 Open | [storytold/craft-libs#4943](https://github.com/storytold/craft-libs/pull/4943) | 한국어 CP949(EUC-KR) CSV를 열면 한글이 Latin-1 문자로 깨지던 문제 수정 | UTF-8이 아닐 때 encoding_rs로 CP949 엄격 디코딩을 먼저 시도하고, 비ASCII 문자 90% 이상이 한글일 때만 채택 |
 | 2026-11-29 | 🟡 Open | [jamesondh/chimera-vocal-synth#194](https://github.com/jamesondh/chimera-vocal-synth/pull/194) | 노래 중 Vibrato 깊이를 바꿔도 다음 음부터 적용되던 문제 수정. 예약된 비브라토 값을 갱신해 소리 나는 음에 바로 반영하고 테스트 추가 (#168) | 누르고 있는 음을 해제 후 다시 예약하면 다이얼을 돌릴 때마다 0.22초 비브라토 도입부가 재시작돼, 예약된 목표값만 교체 |
 | 2026-11-23 | 🟡 Open | [storytold/craft-libs#3172](https://github.com/storytold/craft-libs/pull/3172) | 페이지 크기 타일링 패턴 셀 중 채우기가 닿는 부분만 렌더링해 링크 밑줄이 많은 PDF의 첫 페이지 렌더링을 13.5초에서 0.8초로 단축 | 얇은 밑줄 채우기에도 페이지 크기 셀 전체(약 64만 px)를 그리는 것이 원인이라 닿는 영역만 그리고, 셀을 넘거나 작은 경우는 기존 경로 유지 |
 | 2026-11-23 | 🟡 Open | [storytold/pdfcraft#8133](https://github.com/storytold/pdfcraft/pull/8133) | 한글이 포함된 텍스트 편집 시 Type 3 대체 폰트가 한국어 폰트를 우선 선택하도록 수정해 한글 입력 오류 해결 | Type 3 대체 후보에 한글 글꼴이 없던 것이 원인. 이미 배포되는 NanumGothic을 한글 텍스트에만 우선 적용해 새 글꼴 추가 없이 기존 동작 유지 |
