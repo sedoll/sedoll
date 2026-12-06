@@ -3,7 +3,7 @@
 ## 👤 기본 정보
 
 - **직무:** Full Stack Developer (Java / Spring Boot)
-- **Email:** donhanm12@gmail.com
+- **Email:** donhanm@naver.com
 
 ---
 
